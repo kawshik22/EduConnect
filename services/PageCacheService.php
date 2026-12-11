@@ -123,7 +123,7 @@ class PageCacheService
         // Check previously cached content.
         $cached = $this->findCachedPage($db, $menuId);
 
-        if ($cached) {
+        if ($cached && !$forceRefresh) {
             return [
                 'success' => true,
                 'title' => $cached['_title'],
@@ -178,13 +178,46 @@ class PageCacheService
                 true
             );
 
-            if ($cached) {
+
+            if ($cached && $forceRefresh) {
+
+                $contentId = (int) $cached['_id'];
+                $content = $page['html_content'];
+
+                if (trim($content) === '') {
+                    throw new RuntimeException(
+                        'Refreshed page content is empty.'
+                    );
+                }
+
+                $stmt = $this->pdo->prepare("
+        UPDATE `$db`.`_web_single_page_content`
+        SET
+            _title = ?,
+            _content = ?,
+            _page_type = 'HTML',
+            _status = 'A',
+            _last_update = NOW()
+        WHERE _id = ?
+        AND _menu_id = ?
+    ");
+
+                $stmt->execute([
+                    $title,
+                    $content,
+                    $contentId,
+                    $menuId
+                ]);
+
+                $fromCache = false;
+            } elseif ($cached) {
 
                 $contentId = (int) $cached['_id'];
                 $title = $cached['_title'];
                 $content = $cached['_content'];
                 $fromCache = true;
             } else {
+
 
                 $content = $page['html_content'];
 
