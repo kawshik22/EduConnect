@@ -108,12 +108,15 @@ class PageContentService
         $htmlContent = '';
 
         $sanitizer = new HtmlSanitizer();
+        $cleaner = new ContentCleaner();
 
         foreach ($queries as $query) {
 
             $nodes = $xpath->query($query);
 
             foreach ($nodes as $node) {
+
+                $cleaner->clean($node);
 
                 $text = $this->extractText(
                     $xpath,
