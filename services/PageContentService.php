@@ -3,6 +3,7 @@
 
 require_once __DIR__ . '/WebsiteExtractor.php';
 require_once __DIR__ . '/HtmlSanitizer.php';
+require_once __DIR__ . '/ContentCleaner.php';
 
 class PageContentService
 {
