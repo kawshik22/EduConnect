@@ -16,7 +16,8 @@ class PageCacheService
 
     public function getPage(
         string $slug,
-        int $menuId
+        int $menuId,
+        bool $forceRefresh = false
     ): array {
 
         if (
