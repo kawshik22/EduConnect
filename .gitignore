@@ -1,0 +1,29 @@
+# Database credentials
+config/db.php
+.env
+.env.*
+!.env.example
+
+# Uploaded files
+uploads/
+
+# Dependencies
+vendor/
+node_modules/
+
+# Temporary files
+*.log
+*.tmp
+*.bak
+
+# Database backups
+*.sql
+!database/master_schema.sql
+!database/individual_schema.sql
+
+# IDE settings
+.vscode/
+
+# System files
+.DS_Store
+Thumbs.db

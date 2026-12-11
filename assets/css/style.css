@@ -1,0 +1,1030 @@
+:root {
+    --primary: #367b32;
+    --dark-green: #255b25;
+    --purple: #683091;
+    --border: #d8ded5;
+    --background: #e9ede5;
+    --text: #333333;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.site-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: #ffffff;
+    min-height: 100vh;
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+}
+
+.top-bar {
+    background: var(--purple);
+    color: white;
+    padding: 7px 22px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+}
+
+.site-header {
+    min-height: 155px;
+    background: #e4efdc;
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.brand-logo {
+    width: 85px;
+    height: 85px;
+    background: var(--dark-green);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.brand-text h1 {
+    font-size: 36px;
+    color: var(--dark-green);
+}
+
+.brand-text p {
+    font-size: 16px;
+}
+
+.brand-text small {
+    color: #52644c;
+}
+
+.main-nav {
+    display: flex;
+    flex-wrap: wrap;
+    background: var(--primary);
+}
+
+.main-nav a {
+    color: white;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-right: 1px solid #ffffff30;
+}
+
+.main-nav a:hover {
+    background: var(--dark-green);
+}
+
+.announcement {
+    margin: 18px 20px 0;
+    padding: 10px 15px;
+    background: #f2f4f0;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+}
+
+.main-content {
+    padding: 22px 20px 40px;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 22px;
+}
+
+.primary-content,
+.sidebar {
+    min-width: 0;
+}
+
+.panel {
+    border: 1px solid var(--border);
+    margin-bottom: 22px;
+    background: white;
+}
+
+.panel-heading {
+    background: var(--primary);
+    color: white;
+    font-size: 17px;
+    font-weight: 600;
+    padding: 10px 15px;
+}
+
+.panel-body {
+    padding: 22px;
+}
+
+form label {
+    display: block;
+    margin: 18px 0 8px;
+    font-weight: bold;
+}
+
+.input-group {
+    display: flex;
+    gap: 10px;
+}
+
+.input-group input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid #b9c3b7;
+    font-size: 14px;
+}
+
+.input-group input:focus {
+    outline: 2px solid #8ab785;
+    outline-offset: 1px;
+}
+
+button {
+    border: none;
+    background: var(--primary);
+    color: white;
+    padding: 13px 20px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: var(--dark-green);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.institution-item {
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+    overflow-wrap: anywhere;
+}
+
+.institution-item:last-child {
+    border-bottom: none;
+}
+
+.institution-item h3 {
+    color: var(--dark-green);
+    font-size: 17px;
+}
+
+.institution-item p {
+    color: #666;
+}
+
+.institution-status {
+    font-size: 12px;
+    color: var(--primary);
+}
+
+.sidebar-links a {
+    display: block;
+    padding: 12px 15px;
+    border-bottom: 1px solid var(--border);
+    color: #333;
+    text-decoration: none;
+}
+
+.sidebar-links a:hover {
+    background: #edf4e9;
+    color: var(--dark-green);
+}
+
+.statistics {
+    text-align: center;
+}
+
+.statistics strong {
+    font-size: 36px;
+    color: var(--primary);
+}
+
+#responseMessage {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.site-footer {
+    background: #e3e6df;
+    border-top: 4px solid var(--primary);
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.site-footer h3 {
+    color: var(--dark-green);
+}
+
+@media (max-width: 768px) {
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .input-group {
+        flex-direction: column;
+    }
+
+    .site-header {
+        padding: 20px;
+    }
+
+    .brand-text h1 {
+        font-size: 26px;
+    }
+
+    .brand-logo {
+        width: 60px;
+        height: 60px;
+        font-size: 22px;
+    }
+
+    .main-nav a {
+        padding: 10px 14px;
+    }
+}
+
+/* Dynamic Institution Portal */
+
+.institution-banner {
+    min-height: 230px;
+    background: #e4efdc;
+    border: 1px solid #c6d7be;
+    border-left: 6px solid #367b32;
+    padding: 35px;
+    margin-bottom: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.institution-banner h2 {
+    font-size: 28px;
+    color: #255b25;
+    margin-bottom: 10px;
+}
+
+.institution-banner p {
+    color: #52644c;
+    font-size: 15px;
+}
+
+.view-institution {
+    display: block;
+    width: fit-content;
+    margin-top: 12px;
+    padding: 8px 15px;
+    background: #367b32;
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.view-institution:hover {
+    background: #255b25;
+}
+
+.sidebar .panel-body {
+    overflow-wrap: anywhere;
+}
+
+.sidebar .panel-body p {
+    margin-bottom: 10px;
+}
+
+@media (max-width: 768px) {
+    .institution-banner {
+        min-height: 180px;
+        padding: 22px;
+    }
+
+    .institution-banner h2 {
+        font-size: 22px;
+    }
+}
+.institution-logo {
+    background: #255b25;
+    padding: 10px;
+    border-radius: 6px;
+    width: 100px;
+    height: 100px;
+}
+
+.institution-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Institution Header */
+
+.institution-logo {
+    flex-shrink: 0;
+    padding: 8px;
+}
+
+.brand-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.brand-text h1 {
+    font-size: clamp(22px, 2.6vw, 34px);
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.brand-text p {
+    margin-top: 8px;
+    color: #52644c;
+}
+
+/* Institution Banner Slider */
+
+.banner-slider {
+    position: relative;
+    width: 100%;
+    height: 380px;
+    margin-bottom: 22px;
+    overflow: hidden;
+    background: #e4efdc;
+    border: 1px solid var(--border);
+}
+
+.banner-slides {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.banner-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.7s ease;
+}
+
+.banner-slide.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.banner-slide img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.banner-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 25px 20px 45px;
+    background: linear-gradient(
+        transparent,
+        rgba(0, 0, 0, 0.75)
+    );
+    color: #ffffff;
+    font-size: 19px;
+    font-weight: 600;
+}
+
+/* Slider Controls */
+
+.slider-prev,
+.slider-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 38px;
+    height: 48px;
+    padding: 0;
+    background: rgba(0, 0, 0, 0.45);
+    color: #ffffff;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.slider-prev {
+    left: 10px;
+}
+
+.slider-next {
+    right: 10px;
+}
+
+.slider-prev:hover,
+.slider-next:hover {
+    background: var(--dark-green);
+}
+
+/* Slider Navigation Dots */
+
+.slider-dots {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 3;
+}
+
+.slider-dot {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+}
+
+.slider-dot.active {
+    background: #ffffff;
+}
+
+.banner-slider button:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
+/* Responsive Banner */
+
+@media (max-width: 768px) {
+
+    .banner-slider {
+        height: 250px;
+    }
+
+    .banner-caption {
+        font-size: 15px;
+    }
+
+    .institution-logo {
+        width: 70px;
+        height: 70px;
+    }
+
+    .site-header {
+        gap: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .banner-slider {
+        height: 200px;
+    }
+
+    .brand-text h1 {
+        font-size: 20px;
+    }
+
+    .brand-text p {
+        font-size: 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .banner-slide {
+        transition: none;
+    }
+}
+/* =========================================
+   EduConnect Dynamic Navigation
+========================================= */
+
+.dynamic-nav {
+    position: relative;
+    z-index: 100;
+    background: var(--primary);
+    display: block;
+}
+
+.dynamic-nav .nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.dynamic-nav .nav-item {
+    position: relative;
+    list-style: none;
+}
+
+.dynamic-nav a,
+.dynamic-nav summary,
+.dynamic-nav .nav-label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 13px 18px;
+    color: #ffffff;
+    font-size: 14px;
+    text-decoration: none;
+    border-right: 1px solid #ffffff25;
+    cursor: pointer;
+}
+
+.dynamic-nav summary {
+    list-style: none;
+}
+
+.dynamic-nav summary::-webkit-details-marker {
+    display: none;
+}
+
+.dynamic-nav a:hover,
+.dynamic-nav summary:hover,
+.dynamic-nav details[open] > summary {
+    background: var(--dark-green);
+}
+
+.nav-arrow {
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    margin-top: -4px;
+}
+
+.nav-dropdown[open] > summary .nav-arrow {
+    transform: rotate(225deg);
+    margin-top: 3px;
+}
+
+/* Dropdown Menu */
+
+.dynamic-nav .dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 260px;
+    max-width: 340px;
+    max-height: 65vh;
+    overflow-y: auto;
+    background: #ffffff;
+    border-top: 3px solid var(--dark-green);
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.16);
+    list-style: none;
+    padding: 0;
+    z-index: 110;
+}
+
+.dynamic-nav .dropdown-menu a,
+.dynamic-nav .dropdown-menu summary,
+.dynamic-nav .dropdown-menu .nav-label {
+    display: flex;
+    justify-content: space-between;
+    padding: 11px 16px;
+    color: #333333;
+    font-size: 13px;
+    border: none;
+    border-bottom: 1px solid #e6e9e3;
+    overflow-wrap: anywhere;
+}
+
+.dynamic-nav .dropdown-menu a:hover,
+.dynamic-nav .dropdown-menu summary:hover {
+    background: #edf4e9;
+    color: var(--dark-green);
+}
+
+/* Nested Submenus */
+
+.dynamic-nav .dropdown-menu .dropdown-menu {
+    position: static;
+    min-width: 0;
+    max-width: none;
+    max-height: none;
+    box-shadow: none;
+    border: none;
+    border-left: 3px solid var(--primary);
+    margin-left: 12px;
+    background: #f5f8f3;
+}
+
+.dynamic-nav .dropdown-menu .dropdown-menu a {
+    padding-left: 20px;
+}
+
+.dynamic-nav a:focus-visible,
+.dynamic-nav summary:focus-visible {
+    outline: 2px solid #d6b94c;
+    outline-offset: -3px;
+}
+
+/* Mobile Navigation */
+
+.mobile-menu-toggle {
+    display: none;
+}
+
+@media (max-width: 768px) {
+
+    .dynamic-nav .mobile-menu-toggle {
+        display: block;
+        width: 100%;
+        text-align: left;
+        padding: 13px 18px;
+        background: var(--dark-green);
+        font-weight: 600;
+    }
+
+    .dynamic-nav .nav-list {
+        display: none;
+        flex-direction: column;
+    }
+
+    .dynamic-nav .nav-list.is-open {
+        display: flex;
+    }
+
+    .dynamic-nav .nav-item {
+        width: 100%;
+    }
+
+    .dynamic-nav a,
+    .dynamic-nav summary {
+        border-right: none;
+        border-bottom: 1px solid #ffffff25;
+        justify-content: space-between;
+    }
+
+    .dynamic-nav .dropdown-menu {
+        position: static;
+        min-width: 0;
+        max-width: none;
+        max-height: none;
+        width: 100%;
+        box-shadow: none;
+    }
+}
+/* =========================================
+   EduConnect Navigation Layout Fix
+========================================= */
+
+.main-nav.dynamic-nav {
+    display: block;
+    position: relative;
+    width: 100%;
+    background: var(--primary);
+    overflow: visible;
+    z-index: 100;
+}
+
+.main-nav.dynamic-nav > .nav-list {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: stretch;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.main-nav.dynamic-nav li {
+    list-style: none;
+    margin: 0;
+}
+
+.main-nav.dynamic-nav > .nav-list > .nav-item {
+    position: relative;
+    width: auto;
+    flex: 0 0 auto;
+}
+
+.main-nav.dynamic-nav a,
+.main-nav.dynamic-nav summary,
+.main-nav.dynamic-nav .nav-label {
+    display: flex;
+    align-items: center;
+    padding: 14px 16px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.main-nav.dynamic-nav summary {
+    list-style: none;
+}
+
+.main-nav.dynamic-nav summary::marker {
+    content: "";
+}
+
+.main-nav.dynamic-nav summary::-webkit-details-marker {
+    display: none;
+}
+
+.main-nav.dynamic-nav .nav-dropdown {
+    position: relative;
+}
+
+.main-nav.dynamic-nav .dropdown-menu {
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: max-content;
+    min-width: 250px;
+    max-width: 340px;
+    background: #ffffff;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 3px solid var(--dark-green);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.main-nav.dynamic-nav details:not([open]) > .dropdown-menu {
+    display: none;
+}
+
+.main-nav.dynamic-nav .dropdown-menu .nav-item {
+    width: 100%;
+}
+
+.main-nav.dynamic-nav .dropdown-menu a,
+.main-nav.dynamic-nav .dropdown-menu summary,
+.main-nav.dynamic-nav .dropdown-menu .nav-label {
+    color: #333333;
+    font-size: 13px;
+    white-space: normal;
+    padding: 12px 16px;
+    border-right: none;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.main-nav.dynamic-nav .dropdown-menu a:hover,
+.main-nav.dynamic-nav .dropdown-menu summary:hover {
+    background: #edf4e9;
+    color: var(--dark-green);
+}
+
+.main-nav.dynamic-nav .dropdown-menu .dropdown-menu {
+    position: static;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    margin-left: 12px;
+    box-shadow: none;
+    border-top: none;
+    border-left: 3px solid var(--primary);
+}
+
+.main-nav.dynamic-nav > .mobile-menu-toggle {
+    display: none;
+}
+
+/* Responsive Navigation */
+
+@media (max-width: 768px) {
+
+    .main-nav.dynamic-nav > .mobile-menu-toggle {
+        display: block;
+        width: 100%;
+        padding: 14px 18px;
+        background: var(--dark-green);
+        color: #ffffff;
+        border: none;
+        text-align: left;
+        cursor: pointer;
+    }
+
+    .main-nav.dynamic-nav > .nav-list {
+        display: none;
+        flex-direction: column;
+    }
+
+    .main-nav.dynamic-nav > .nav-list.is-open {
+        display: flex;
+    }
+
+    .main-nav.dynamic-nav > .nav-list > .nav-item {
+        width: 100%;
+    }
+
+    .main-nav.dynamic-nav .dropdown-menu {
+        position: static;
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+        max-height: none;
+        box-shadow: none;
+    }
+
+    .main-nav.dynamic-nav summary {
+        justify-content: space-between;
+    }
+}
+
+/* Internal Institution Pages */
+
+.internal-page {
+    background: #ffffff;
+    border: 1px solid #d8e0d4;
+    padding: 28px;
+    margin-bottom: 24px;
+    border-radius: 4px;
+    animation: internalPageFade 0.35s ease;
+}
+
+.page-breadcrumb {
+    font-size: 13px;
+    color: #777;
+    margin-bottom: 20px;
+}
+
+.page-breadcrumb a {
+    color: #367b32;
+    text-decoration: none;
+}
+
+.internal-page-title {
+    color: #285e28;
+    font-size: 25px;
+    padding-bottom: 14px;
+    margin-bottom: 24px;
+    border-bottom: 3px solid #367b32;
+}
+
+.internal-page-body {
+    color: #333333;
+    font-size: 15px;
+    line-height: 1.85;
+    overflow-wrap: anywhere;
+}
+
+.page-source {
+    margin-top: 30px;
+    padding: 15px;
+    background: #f1f5ef;
+    border-left: 4px solid #367b32;
+    font-size: 13px;
+}
+
+.page-source a {
+    color: #285e28;
+    text-decoration: none;
+}
+
+.page-source a:hover {
+    text-decoration: underline;
+}
+
+@keyframes internalPageFade {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+
+    .internal-page {
+        padding: 16px;
+    }
+
+    .internal-page-title {
+        font-size: 21px;
+    }
+
+    .internal-page-body {
+        font-size: 14px;
+    }
+}
+
+/* Structured Page Content */
+
+.structured-content {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    color: #333;
+    font-size: 15px;
+    line-height: 1.75;
+}
+
+.structured-content h1,
+.structured-content h2,
+.structured-content h3,
+.structured-content h4 {
+    color: #285e28;
+    margin: 22px 0 12px;
+    line-height: 1.4;
+}
+
+.structured-content p {
+    margin: 0 0 14px;
+}
+
+.structured-content ul,
+.structured-content ol {
+    padding-left: 25px;
+    margin: 12px 0 18px;
+}
+
+.structured-content ul {
+    list-style: disc;
+}
+
+.structured-content ol {
+    list-style: decimal;
+}
+
+.structured-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 14px;
+    background: #fff;
+}
+
+.structured-content th,
+.structured-content td {
+    border: 1px solid #d4ddd0;
+    padding: 12px 14px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.structured-content th {
+    background: #367b32;
+    color: #fff;
+    font-weight: 600;
+}
+
+.structured-content tbody tr:nth-child(even) {
+    background: #f2f6ef;
+}
+
+.structured-content tbody tr:hover {
+    background: #e5efdf;
+}
+
+.structured-content div:empty,
+.structured-content p:empty,
+.structured-content span:empty {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .structured-content {
+        font-size: 14px;
+    }
+
+    .structured-content table {
+        min-width: 480px;
+        font-size: 13px;
+    }
+
+    .structured-content th,
+    .structured-content td {
+        padding: 9px 10px;
+    }
+}
