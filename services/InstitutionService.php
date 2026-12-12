@@ -147,7 +147,7 @@ ORDER BY menu_order ASC, menu_id ASC
             'organization' => $organization,
             'info' => $info,
             'banners' => $banners,
-            'notices' => [],
+            'notices' => $this->getNotices($db),
             'faculty' => [],
             'gallery' => [],
             'navigation' => $navigation
