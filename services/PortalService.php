@@ -5,6 +5,7 @@ require_once __DIR__ . '/DatabaseService.php';
 require_once __DIR__ . '/OrganizationService.php';
 require_once __DIR__ . '/WebsiteExtractor.php';
 require_once __DIR__ . '/WebsiteSyncService.php';
+require_once __DIR__ . '/NoticeExtractor.php';
 
 class PortalService
 {
@@ -12,6 +13,7 @@ class PortalService
     private OrganizationService $organizationService;
     private WebsiteExtractor $websiteExtractor;
     private WebsiteSyncService $websiteSyncService;
+    private NoticeExtractor $noticeExtractor;
 
     public function __construct(PDO $pdo)
     {
@@ -19,6 +21,7 @@ class PortalService
         $this->organizationService = new OrganizationService($pdo);
         $this->websiteExtractor = new WebsiteExtractor();
         $this->websiteSyncService = new WebsiteSyncService($pdo);
+        $this->noticeExtractor = new NoticeExtractor();
     }
 
     public function process(string $url): array
@@ -37,6 +40,35 @@ class PortalService
 
         // Extract institution information.
         $websiteData = $this->websiteExtractor->extract($url);
+
+        // Extract institution notices.
+        try {
+
+            $noticeData = $this->noticeExtractor->extract(
+                $websiteData['website_url'] ?? $url
+            );
+
+            $websiteData['notices'] =
+                $noticeData['notices'] ?? [];
+
+            $websiteData['notice_warnings'] =
+                $noticeData['warnings'] ?? [];
+
+            if (empty($websiteData['notices'])) {
+                $websiteData['notice_warnings'][] = [
+                    'message' => 'No notices could be extracted.'
+                ];
+            }
+        } catch (RuntimeException $e) {
+
+            $websiteData['notices'] = [];
+
+            $websiteData['notice_warnings'] = [
+                [
+                    'message' => $e->getMessage()
+                ]
+            ];
+        }
 
         // Register institution in master database.
         $organization = $this->organizationService->register(

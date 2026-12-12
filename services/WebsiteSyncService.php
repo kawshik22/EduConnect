@@ -124,7 +124,8 @@ class WebsiteSyncService
                 'website_url' => $websiteUrl,
                 'logo' => $logo,
                 'banner_count' => $bannerCount,
-                'navigation_count' => $navigationCount
+                'navigation_count' => $navigationCount,
+                'notice_count' => $noticeCount
             ];
         } catch (Throwable $e) {
 
