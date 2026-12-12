@@ -92,6 +92,13 @@ class WebsiteSyncService
                 $db,
                 $data['navigation'] ?? []
             );
+
+            // Synchronize website notices.
+            $noticeCount = $this->syncNotices(
+                $db,
+                $data['notices'] ?? [],
+                $websiteUrl
+            );
             // Activate institution in master database.
             $stmt = $this->pdo->prepare("
                 UPDATE educonnect_master.school_info
@@ -378,6 +385,185 @@ class WebsiteSyncService
         return $count;
     }
 
+    private function syncNotices(
+        string $db,
+        array $notices,
+        string $websiteUrl
+    ): int {
+
+        if (empty($notices)) {
+            return 0;
+        }
+
+        $count = 0;
+        $processed = [];
+        $existingNotices = [];
+
+        $institutionHost = preg_replace(
+            '/^www\./',
+            '',
+            strtolower(
+                parse_url($websiteUrl, PHP_URL_HOST) ?? ''
+            )
+        );
+
+        // Retrieve previously imported notices.
+        $stmt = $this->pdo->query("
+        SELECT _id, _content
+        FROM `$db`.`_web_notice_board`
+    ");
+
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $row) {
+
+            $metadata = json_decode(
+                $row['_content'] ?? '',
+                true
+            );
+
+            if (
+                is_array($metadata) &&
+                ($metadata['imported_by'] ?? '') === 'EduConnect' &&
+                !empty($metadata['source_url'])
+            ) {
+                $existingNotices[$metadata['source_url']] =
+                    (int) $row['_id'];
+            }
+        }
+
+        foreach ($notices as $notice) {
+
+            if (!is_array($notice)) {
+                continue;
+            }
+
+            $title = trim($notice['title'] ?? '');
+            $description = trim($notice['content'] ?? '');
+            $sourceUrl = trim($notice['source_url'] ?? '');
+            $filePath = $notice['file_path'] ?? null;
+            $publicationDate = $notice['publication_date'] ?? null;
+
+            $parts = parse_url($sourceUrl);
+
+            $sourceHost = preg_replace(
+                '/^www\./',
+                '',
+                strtolower($parts['host'] ?? '')
+            );
+
+            // Validate notice information.
+            if (
+                $title === '' ||
+                !filter_var($sourceUrl, FILTER_VALIDATE_URL) ||
+                ($parts['scheme'] ?? '') !== 'https' ||
+                isset($parts['user']) ||
+                isset($parts['pass']) ||
+                isset($parts['port']) ||
+                $institutionHost === '' ||
+                $sourceHost !== $institutionHost ||
+                isset($processed[$sourceUrl])
+            ) {
+                continue;
+            }
+
+            $title = mb_substr($title, 0, 250);
+
+            // Validate PDF attachment URL.
+            if (
+                $filePath !== $sourceUrl ||
+                mb_strlen($sourceUrl) > 250 ||
+                !preg_match(
+                    '/\.pdf$/i',
+                    $parts['path'] ?? ''
+                )
+            ) {
+                $filePath = null;
+            }
+
+            // Validate publication date.
+            if ($publicationDate !== null) {
+
+                $date = DateTimeImmutable::createFromFormat(
+                    '!Y-m-d',
+                    $publicationDate
+                );
+
+                if (
+                    !$date ||
+                    $date->format('Y-m-d') !== $publicationDate
+                ) {
+                    $publicationDate = null;
+                }
+            }
+
+            // Preserve metadata without changing database schema.
+            $content = json_encode(
+                [
+                    'imported_by' => 'EduConnect',
+                    'description' => $description,
+                    'source_url' => $sourceUrl,
+                    'publication_date' => $publicationDate
+                ],
+                JSON_UNESCAPED_UNICODE |
+                    JSON_UNESCAPED_SLASHES |
+                    JSON_THROW_ON_ERROR
+            );
+
+            if (isset($existingNotices[$sourceUrl])) {
+
+                // Update previously imported notice.
+                $stmt = $this->pdo->prepare("
+                UPDATE `$db`.`_web_notice_board`
+                SET _title = ?,
+                    _content = ?,
+                    _file_path = ?,
+                    _last_update = NOW()
+                WHERE _id = ?
+            ");
+
+                $stmt->execute([
+                    $title,
+                    $content,
+                    $filePath,
+                    $existingNotices[$sourceUrl]
+                ]);
+            } else {
+
+                // Insert new notice.
+                $stmt = $this->pdo->prepare("
+                INSERT INTO `$db`.`_web_notice_board`
+                (
+                    _title,
+                    _content,
+                    _file_path,
+                    _file_path_thumbnail,
+                    _status,
+                    _start_date,
+                    _end_date,
+                    _entry_date,
+                    _last_update
+                )
+                VALUES (
+                    ?, ?, ?, NULL, 'A',
+                    NULL, NULL, NOW(), NOW()
+                )
+            ");
+
+                $stmt->execute([
+                    $title,
+                    $content,
+                    $filePath
+                ]);
+
+                $existingNotices[$sourceUrl] =
+                    (int) $this->pdo->lastInsertId();
+            }
+
+            $processed[$sourceUrl] = true;
+            $count++;
+        }
+
+        return $count;
+    }
     private function savePage(
         string $db,
         string $title,
