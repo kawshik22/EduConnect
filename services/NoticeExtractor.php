@@ -282,6 +282,22 @@ class NoticeExtractor
                 PHP_URL_PATH
             ) ?? '';
 
+            // Exclude academic program and unrelated pages.
+            if (preg_match(
+                '~/(faculties|faculty|departments?|programs?|curriculum|courses?|staff|teachers?|gallery|contact|about)(/|$)~i',
+                $path
+            )) {
+                continue;
+            }
+
+            // Exclude category and listing pages.
+            if (preg_match(
+                '~/(category/notices|notices?|notice-board|announcements?|all-notices)/?$~i',
+                $path
+            )) {
+                continue;
+            }
+
             if (preg_match(
                 '~\.(jpg|jpeg|png|gif|svg|webp|css|js|zip)$~i',
                 $path
@@ -291,15 +307,14 @@ class NoticeExtractor
 
             $pdf = $this->isPdf($url);
 
-            // Avoid unrelated links on broad listing pages.
-            if (
-                $listingPage &&
-                !$pdf &&
-                !preg_match(
-                    '/notice|announcement|circular|বিজ্ঞপ্তি|নোটিশ/iu',
-                    $title . ' ' . $url
-                )
-            ) {
+            // Identify notice-related information.
+            $isRelevant = preg_match(
+                '/notice|announcement|circular|convocation|admission|result|examination|exam|schedule|registration|scholarship|holiday|payment|deadline|orientation|postponed|rescheduled|বিজ্ঞপ্তি|নোটিশ|ভর্তি|পরীক্ষা|ফলাফল|সময়সূচি|ছুটি|বৃত্তি/iu',
+                $title . ' ' . $url
+            );
+
+            // Reject unrelated non-PDF links.
+            if (!$pdf && !$isRelevant) {
                 continue;
             }
 
