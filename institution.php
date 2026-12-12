@@ -453,13 +453,127 @@ try {
 
                                 <?php else: ?>
 
+
                                     <?php foreach ($notices as $notice): ?>
 
-                                        <div class="institution-item">
-                                            <?= e($notice['title']) ?>
-                                        </div>
+                                        <?php
+                                        $noticeDate = null;
+
+                                        $rawDate = $notice['publication_date'] ?? '';
+
+                                        if (is_string($rawDate) && $rawDate !== '') {
+
+                                            $parsedDate = DateTimeImmutable::createFromFormat(
+                                                '!Y-m-d',
+                                                $rawDate
+                                            );
+
+                                            if (
+                                                $parsedDate &&
+                                                $parsedDate->format('Y-m-d') === $rawDate
+                                            ) {
+                                                $noticeDate = $parsedDate;
+                                            }
+                                        }
+
+                                        $noticeUrl = '';
+                                        $isPdf = false;
+
+                                        foreach (
+                                            [
+                                                $notice['file_path'] ?? '',
+                                                $notice['source_url'] ?? ''
+                                            ] as $candidateUrl
+                                        ) {
+
+                                            $parts = parse_url($candidateUrl);
+
+                                            if (
+                                                filter_var($candidateUrl, FILTER_VALIDATE_URL) &&
+                                                ($parts['scheme'] ?? '') === 'https' &&
+                                                !isset($parts['user']) &&
+                                                !isset($parts['pass']) &&
+                                                !isset($parts['port'])
+                                            ) {
+                                                $noticeUrl = $candidateUrl;
+
+                                                $isPdf = (bool) preg_match(
+                                                    '/\.pdf$/i',
+                                                    $parts['path'] ?? ''
+                                                );
+
+                                                break;
+                                            }
+                                        }
+                                        ?>
+
+                                        <article class="notice-card">
+
+                                            <div class="notice-calendar">
+
+                                                <?php if ($noticeDate): ?>
+
+                                                    <strong><?= e($noticeDate->format('d')) ?></strong>
+
+                                                    <span><?= e(strtoupper($noticeDate->format('M'))) ?></span>
+
+                                                    <small><?= e($noticeDate->format('Y')) ?></small>
+
+                                                <?php else: ?>
+
+                                                    <span>&#128196;</span>
+                                                    <small>No date</small>
+
+                                                <?php endif; ?>
+
+                                            </div>
+
+                                            <div class="notice-card-content">
+
+                                                <h3>
+                                                    <?= e($notice['title']) ?>
+                                                </h3>
+
+                                                <?php if (!empty($notice['content'])): ?>
+
+                                                    <p>
+                                                        <?= e(mb_strimwidth(
+                                                            strip_tags(html_entity_decode(
+                                                                $notice['content'],
+                                                                ENT_QUOTES | ENT_HTML5,
+                                                                'UTF-8'
+                                                            )),
+                                                            0,
+                                                            220,
+                                                            '...'
+                                                        )) ?>
+                                                    </p>
+
+                                                <?php endif; ?>
+
+                                                <?php if ($noticeUrl !== ''): ?>
+
+                                                    <a class="notice-action"
+                                                        href="<?= e($noticeUrl) ?>"
+                                                        target="_blank"
+                                                        rel="noopener noreferrer">
+
+                                                        <?= $isPdf
+                                                            ? 'View PDF Notice'
+                                                            : 'View Original Notice' ?>
+
+                                                        &rarr;
+
+                                                    </a>
+
+                                                <?php endif; ?>
+
+                                            </div>
+
+                                        </article>
 
                                     <?php endforeach; ?>
+
 
                                 <?php endif; ?>
 

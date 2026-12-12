@@ -562,3 +562,145 @@ body:has(.site-wrapper) {
         transition: none !important;
     }
 }
+
+/* =====================================
+   DYNAMIC NOTICE BOARD
+   ===================================== */
+
+.site-wrapper .notice-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 17px;
+    padding: 18px;
+    margin-bottom: 12px;
+    border: 1px solid #e1eae4;
+    border-radius: 10px;
+    background: #ffffff;
+    transition:
+        background .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease,
+        transform .25s ease;
+}
+
+.site-wrapper .notice-card:hover {
+    background: #f6faf7;
+    border-color: #a3c9ae;
+    transform: translateX(3px);
+    box-shadow: 0 5px 18px rgba(23, 100, 66, .08);
+}
+
+.site-wrapper .notice-calendar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    min-height: 80px;
+    padding: 9px;
+    flex-shrink: 0;
+    background: linear-gradient(
+        145deg,
+        #edf7ef,
+        #dceee2
+    );
+    color: #176442;
+    border: 1px solid #d3e7da;
+    border-radius: 9px;
+}
+
+.site-wrapper .notice-calendar strong {
+    font-size: 28px;
+    font-weight: 750;
+    line-height: 1.15;
+}
+
+.site-wrapper .notice-calendar span {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.site-wrapper .notice-calendar small {
+    font-size: 10px;
+    color: #587565;
+}
+
+.site-wrapper .notice-card-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.site-wrapper .notice-card-content h3 {
+    color: #174b34;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin: 0 0 6px;
+    overflow-wrap: anywhere;
+}
+
+.site-wrapper .notice-card-content p {
+    color: #697b70;
+    font-size: 13px;
+    line-height: 1.65;
+    margin: 0 0 10px;
+}
+
+.site-wrapper .notice-action {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 11px;
+    background: #edf6ef;
+    border-radius: 5px;
+    color: #176442;
+    font-size: 12px;
+    font-weight: 650;
+    text-decoration: none;
+    transition: background .2s ease;
+}
+
+.site-wrapper .notice-action:hover {
+    background: #176442;
+    color: #ffffff;
+}
+
+.site-wrapper .notice-card:last-child {
+    margin-bottom: 0;
+}
+
+@media (max-width: 600px) {
+
+    .site-wrapper .notice-card {
+        padding: 12px;
+        gap: 12px;
+    }
+
+    .site-wrapper .notice-calendar {
+        width: 56px;
+        min-height: 68px;
+    }
+
+    .site-wrapper .notice-calendar strong {
+        font-size: 23px;
+    }
+
+    .site-wrapper .notice-card-content h3 {
+        font-size: 13px;
+    }
+
+    .site-wrapper .notice-card-content p {
+        font-size: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .site-wrapper .notice-card {
+        transition: none;
+    }
+
+    .site-wrapper .notice-card:hover {
+        transform: none;
+    }
+}
