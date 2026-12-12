@@ -31,7 +31,7 @@ class NoticeExtractor
         $notices = [];
         $warnings = [];
 
-        
+
 
         // Discover dedicated notice listing pages.
         $noticePages = $this->discoverNoticePages(
@@ -74,6 +74,15 @@ class NoticeExtractor
                     'message' => $e->getMessage()
                 ];
             }
+        }
+        // Use homepage notices as a fallback.
+        if (count($notices) < self::MAX_NOTICES) {
+
+            $this->collectNotices(
+                $xpath,
+                $baseUrl,
+                $notices
+            );
         }
 
         return [
