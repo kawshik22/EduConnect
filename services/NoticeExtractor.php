@@ -127,6 +127,10 @@ class NoticeExtractor
 
         foreach ($anchors as $anchor) {
 
+            if (!$anchor instanceof DOMElement) {
+                continue;
+            }
+
             $title = $this->normalizeText(
                 $anchor->textContent
             );
@@ -224,6 +228,10 @@ class NoticeExtractor
         $anchors = $xpath->query($query);
 
         foreach ($anchors as $anchor) {
+
+            if (!$anchor instanceof DOMElement) {
+                continue;
+            }
 
             if (count($notices) >= self::MAX_NOTICES) {
                 break;
