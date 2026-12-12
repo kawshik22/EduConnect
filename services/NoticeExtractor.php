@@ -320,10 +320,7 @@ class NoticeExtractor
 
             $title = mb_substr($title, 0, 250);
 
-            $key = hash(
-                'sha256',
-                mb_strtolower($title) . '|' . $url
-            );
+            $key = hash('sha256', $url);
 
             if (isset($notices[$key])) {
                 continue;
