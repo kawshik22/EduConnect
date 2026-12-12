@@ -3,7 +3,7 @@
 
 require_once __DIR__ . '/config/db.php';
 
-function homeEscape($value): string
+function homeEscape(mixed $value): string
 {
     return htmlspecialchars(
         (string) $value,
@@ -12,7 +12,7 @@ function homeEscape($value): string
     );
 }
 
-function homeImageUrl($value): string
+function homeImageUrl(mixed $value): string
 {
     $url = trim((string) $value);
     $parts = parse_url($url);
