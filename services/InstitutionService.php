@@ -154,6 +154,75 @@ ORDER BY menu_order ASC, menu_id ASC
         ];
     }
 
+
+    private function getNotices(string $db): array
+    {
+        if (!preg_match('/^org_[a-f0-9]{24}$/D', $db)) {
+            throw new RuntimeException(
+                'Invalid institution database.'
+            );
+        }
+
+        $stmt = $this->pdo->query("
+        SELECT
+            _id,
+            _title,
+            _content,
+            _file_path,
+            _entry_date
+        FROM `$db`.`_web_notice_board`
+        WHERE _status = 'A'
+        AND (_start_date IS NULL OR _start_date <= NOW())
+        AND (_end_date IS NULL OR _end_date >= NOW())
+        ORDER BY _entry_date DESC, _id ASC
+        LIMIT 30
+    ");
+
+        $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        $notices = [];
+
+        foreach ($rows as $row) {
+
+            $metadata = json_decode(
+                $row['_content'] ?? '',
+                true
+            );
+
+            $imported = is_array($metadata)
+                && ($metadata['imported_by'] ?? '') === 'EduConnect';
+
+            $notices[] = [
+                'id' => (int) $row['_id'],
+
+                'title' => $row['_title'] ?? '',
+
+                'content' => $imported
+                    ? ($metadata['description'] ?? '')
+                    : ($row['_content'] ?? ''),
+
+                'source_url' => $imported
+                    ? ($metadata['source_url'] ?? '')
+                    : '',
+
+                'file_path' => $row['_file_path'] ?? '',
+
+                'publication_date' => $imported
+                    ? ($metadata['publication_date'] ?? null)
+                    : null
+            ];
+        }
+
+        usort($notices, static function ($a, $b) {
+            return strcmp(
+                $b['publication_date'] ?? '',
+                $a['publication_date'] ?? ''
+            );
+        });
+
+        return $notices;
+    }
+
     private function buildNavigation(
         array $rows,
         int $parentId = 0,
