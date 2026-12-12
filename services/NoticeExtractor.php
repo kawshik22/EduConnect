@@ -169,7 +169,7 @@ class NoticeExtractor
             );
 
             $isListingPath = preg_match(
-                '~/(notices?|notice-board|announcements?|all-notices)$~i',
+                '~/(notices?|notice-board|notice_board|notice-lists?|notice-listing|all-notices|announcements?|circulars?|noticeboard)$~i',
                 $path
             );
 
@@ -318,6 +318,50 @@ class NoticeExtractor
                 continue;
             }
 
+            $publicationDate = null;
+
+            // Extract explicit publication date.
+            if (preg_match(
+                '/^(\d{1,2}\s+[A-Za-z]{3,9}\s+\d{4})\s+/u',
+                $title,
+                $matches
+            )) {
+
+                $dateText = $matches[1];
+
+                $date = DateTimeImmutable::createFromFormat(
+                    '!j M Y',
+                    $dateText
+                );
+
+                if (!$date) {
+                    $date = DateTimeImmutable::createFromFormat(
+                        '!j F Y',
+                        $dateText
+                    );
+                }
+
+                $errors = DateTimeImmutable::getLastErrors();
+
+                if (
+                    $date &&
+                    (
+                        $errors === false ||
+                        (
+                            $errors['warning_count'] === 0 &&
+                            $errors['error_count'] === 0
+                        )
+                    )
+                ) {
+
+                    $publicationDate = $date->format('Y-m-d');
+
+                    $title = trim(
+                        substr($title, strlen($matches[0]))
+                    );
+                }
+            }
+
             $title = mb_substr($title, 0, 250);
 
             $key = hash('sha256', $url);
@@ -326,12 +370,63 @@ class NoticeExtractor
                 continue;
             }
 
+            $description = '';
+
+            // Prefer a dedicated heading inside the notice link.
+            $heading = $xpath->query(
+                './/h1 | .//h2 | .//h3 | .//h4 | .//h5 | .//h6',
+                $anchor
+            )->item(0);
+
+            if ($heading instanceof DOMElement) {
+
+                $headingText = $this->normalizeText(
+                    $heading->textContent
+                );
+
+                if ($headingText !== '') {
+                    $title = mb_substr(
+                        $headingText,
+                        0,
+                        250
+                    );
+                }
+            }
+
+            // Extract description separately when available.
+            $paragraphs = $xpath->query('.//p', $anchor);
+
+            foreach ($paragraphs as $paragraph) {
+
+                $text = $this->normalizeText(
+                    $paragraph->textContent
+                );
+
+                if ($text !== '' && $text !== $title) {
+                    $description .= $text . ' ';
+                }
+            }
+
+            $description = mb_substr(
+                trim($description),
+                0,
+                5000
+            );
+
+            // Remove trailing interface labels.
+            $title = trim(
+                preg_replace(
+                    '/\s+(Details|Read More|View Details)$/iu',
+                    '',
+                    $title
+                ) ?? $title
+            );
             $notices[$key] = [
                 'title' => $title,
-                'content' => '',
+                'content' => $description,
                 'source_url' => $url,
                 'file_path' => $pdf ? $url : null,
-                'publication_date' => null,
+                'publication_date' => $publicationDate,
                 'start_date' => null,
                 'end_date' => null
             ];
