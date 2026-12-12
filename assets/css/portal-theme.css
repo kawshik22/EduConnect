@@ -1,0 +1,564 @@
+
+/* =========================================
+   EduConnect - Institutional Portal Theme
+   ========================================= */
+
+:root {
+    --portal-green: #176442;
+    --portal-dark: #10472f;
+    --portal-purple: #53266e;
+    --portal-bg: #edf2ef;
+    --portal-border: #dce5df;
+    --portal-text: #26382e;
+    --portal-muted: #65766d;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body:has(.site-wrapper) {
+    margin: 0;
+    background: var(--portal-bg);
+    color: var(--portal-text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.65;
+}
+
+.site-wrapper {
+    width: calc(100% - 40px);
+    max-width: 1440px;
+    margin: 20px auto;
+    background: #ffffff;
+    border: 1px solid var(--portal-border);
+    border-radius: 8px;
+    box-shadow: 0 8px 40px rgba(25, 55, 39, 0.08);
+}
+
+/* TOP GOVERNMENT-STYLE BAR */
+
+.site-wrapper .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 28px;
+    background: var(--portal-purple);
+    color: #ffffff;
+    font-size: 12px;
+    letter-spacing: 0.3px;
+    border-radius: 7px 7px 0 0;
+}
+
+/* INSTITUTION HEADER */
+
+.site-wrapper .site-header {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    min-height: 135px;
+    padding: 26px 32px;
+    background: linear-gradient(
+        115deg,
+        #ffffff 35%,
+        #f2f8f3 100%
+    );
+    border-bottom: 1px solid var(--portal-border);
+}
+
+.site-wrapper .institution-logo,
+.site-wrapper .brand-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 90px;
+    height: 90px;
+    flex-shrink: 0;
+}
+
+.site-wrapper .institution-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.site-wrapper .brand-logo {
+    background: var(--portal-green);
+    color: white;
+    font-size: 36px;
+    font-weight: 700;
+    border-radius: 12px;
+}
+
+.site-wrapper .brand-text h1 {
+    margin: 0 0 5px;
+    color: #153e2d;
+    font-size: clamp(23px, 2.6vw, 36px);
+    font-weight: 750;
+    line-height: 1.25;
+}
+
+.site-wrapper .brand-text p {
+    margin: 0;
+    color: var(--portal-muted);
+    font-size: 15px;
+}
+
+/* DYNAMIC NAVIGATION */
+
+.site-wrapper .main-nav {
+    position: relative;
+    z-index: 100;
+    background: var(--portal-green);
+    border-bottom: 3px solid #d1b16b;
+    padding: 0 16px;
+}
+
+.site-wrapper .nav-list > .nav-item > a,
+.site-wrapper .nav-list > .nav-item > .nav-dropdown > summary,
+.site-wrapper .nav-list > .nav-item > .nav-label {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 15px 17px;
+    transition: background 0.2s ease;
+}
+
+.site-wrapper .nav-list > .nav-item > a:hover,
+.site-wrapper .nav-list > .nav-item > .nav-dropdown > summary:hover {
+    background: var(--portal-dark);
+}
+
+.site-wrapper .dropdown-menu {
+    background: #ffffff;
+    border: 1px solid var(--portal-border);
+    border-top: 3px solid var(--portal-green);
+    border-radius: 0 0 6px 6px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.13);
+}
+
+.site-wrapper .dropdown-menu a,
+.site-wrapper .dropdown-menu summary,
+.site-wrapper .dropdown-menu .nav-label {
+    color: var(--portal-text);
+    background: #ffffff;
+    font-size: 13px;
+}
+
+.site-wrapper .dropdown-menu a:hover,
+.site-wrapper .dropdown-menu summary:hover {
+    background: #eaf4ed;
+    color: var(--portal-green);
+}
+
+/* ANNOUNCEMENT STRIP */
+
+.site-wrapper .announcement {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 18px 24px 0;
+    padding: 0 14px 0 0;
+    min-height: 44px;
+    background: #f0f6f1;
+    color: var(--portal-dark);
+    border: 1px solid #d6e5da;
+    border-radius: 5px;
+    font-size: 13px;
+    overflow: hidden;
+}
+
+.site-wrapper .announcement::before {
+    content: "WELCOME";
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    padding: 10px 16px;
+    color: #ffffff;
+    background: var(--portal-green);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+}
+
+/* MAIN CONTENT AREA */
+
+.site-wrapper .main-content {
+    padding: 24px;
+}
+
+.site-wrapper .content-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 295px;
+    align-items: start;
+    gap: 24px;
+}
+
+.site-wrapper .primary-content,
+.site-wrapper .sidebar {
+    min-width: 0;
+}
+
+/* CAMPUS BANNER SLIDER */
+
+.site-wrapper .banner-slider {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #e1ece5;
+    box-shadow: 0 5px 18px rgba(22, 67, 42, 0.1);
+    margin-bottom: 25px;
+}
+
+.site-wrapper .banner-slide img {
+    display: block;
+    width: 100%;
+    height: clamp(230px, 30vw, 420px);
+    object-fit: cover;
+}
+
+.site-wrapper .banner-caption {
+    background: linear-gradient(
+        transparent,
+        rgba(9, 38, 24, 0.93)
+    );
+    color: white;
+    padding: 32px 22px 22px;
+    font-size: 15px;
+}
+
+.site-wrapper .slider-prev,
+.site-wrapper .slider-next {
+    background: rgba(17, 65, 43, 0.82);
+    color: #ffffff;
+    border: none;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+}
+
+.site-wrapper .slider-prev:hover,
+.site-wrapper .slider-next:hover {
+    background: var(--portal-green);
+}
+
+.site-wrapper .institution-banner {
+    min-height: 260px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 35px;
+    color: #ffffff;
+    background: linear-gradient(
+        120deg,
+        #10472f,
+        #278458
+    );
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.site-wrapper .institution-banner h2,
+.site-wrapper .institution-banner p {
+    color: #ffffff;
+}
+
+/* CONTENT PANELS */
+
+.site-wrapper .panel {
+    background: #ffffff;
+    border: 1px solid var(--portal-border);
+    border-radius: 7px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 12px rgba(24, 62, 42, 0.045);
+    overflow: hidden;
+}
+
+.site-wrapper .panel-heading {
+    position: relative;
+    margin: 0;
+    padding: 13px 18px;
+    background: #edf5ef;
+    color: var(--portal-dark);
+    border-bottom: 1px solid var(--portal-border);
+    border-left: 4px solid var(--portal-green);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.site-wrapper .panel-body {
+    padding: 20px;
+    color: #3e5145;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.site-wrapper .panel-body p {
+    line-height: 1.85;
+    margin-top: 0;
+}
+
+.site-wrapper .panel-body p:last-child {
+    margin-bottom: 0;
+}
+
+/* SIDEBAR */
+
+.site-wrapper .sidebar .panel-heading {
+    background: var(--portal-green);
+    color: #ffffff;
+    border-left: none;
+    font-size: 15px;
+    padding: 13px 16px;
+}
+
+.site-wrapper .sidebar-links {
+    display: flex;
+    flex-direction: column;
+    padding: 5px 12px;
+}
+
+.site-wrapper .sidebar-links a {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 13px 5px;
+    color: #344f40;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    border-bottom: 1px solid #e5ebe7;
+    transition: background 0.2s ease;
+}
+
+.site-wrapper .sidebar-links a::before {
+    content: "\203A";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 23px;
+    height: 23px;
+    border-radius: 5px;
+    color: var(--portal-green);
+    background: #edf5ef;
+    font-size: 19px;
+    flex-shrink: 0;
+}
+
+.site-wrapper .sidebar-links a:last-child {
+    border-bottom: none;
+}
+
+.site-wrapper .sidebar-links a:hover {
+    color: var(--portal-green);
+    background: #f0f6f1;
+}
+
+.site-wrapper .sidebar .panel-body {
+    padding: 16px;
+    font-size: 13px;
+}
+
+/* NOTICE BOARD */
+
+.site-wrapper .institution-item {
+    padding: 15px 12px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #e3ebe5;
+    background: #ffffff;
+    transition: background 0.2s ease;
+}
+
+.site-wrapper .institution-item:hover {
+    background: #f3f8f4;
+}
+
+.site-wrapper .notice-title {
+    display: block;
+    font-size: 14px;
+    font-weight: 650;
+    color: var(--portal-dark);
+    text-decoration: none;
+}
+
+.site-wrapper .notice-title:hover {
+    text-decoration: underline;
+}
+
+.site-wrapper .notice-date {
+    display: block;
+    font-size: 12px;
+    color: var(--portal-muted);
+    margin-bottom: 5px;
+}
+
+.site-wrapper .notice-description {
+    margin: 7px 0 0;
+    font-size: 13px;
+    color: var(--portal-muted);
+}
+
+/* INTERNAL PAGE CONTENT */
+
+.site-wrapper .structured-content {
+    color: var(--portal-text);
+    line-height: 1.8;
+    overflow-x: auto;
+}
+
+.site-wrapper .structured-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0;
+}
+
+.site-wrapper .structured-content th {
+    background: var(--portal-green);
+    color: #ffffff;
+    padding: 12px;
+}
+
+.site-wrapper .structured-content td {
+    padding: 11px;
+    border: 1px solid var(--portal-border);
+}
+
+.site-wrapper .structured-content tr:nth-child(even) {
+    background: #f4f8f5;
+}
+
+/* FOOTER */
+
+.site-wrapper .site-footer {
+    padding: 35px 24px;
+    text-align: center;
+    background: #143e2e;
+    border-top: 4px solid #d1b16b;
+    color: #e2ece5;
+    border-radius: 0 0 7px 7px;
+}
+
+.site-wrapper .site-footer h3 {
+    color: #ffffff;
+    font-size: 20px;
+    margin: 0 0 8px;
+}
+
+.site-wrapper .site-footer p {
+    color: #d2e0d6;
+    font-size: 13px;
+    margin: 5px 0;
+}
+
+/* ACCESSIBILITY */
+
+.site-wrapper a:focus-visible,
+.site-wrapper button:focus-visible,
+.site-wrapper summary:focus-visible {
+    outline: 3px solid #d1b16b;
+    outline-offset: 3px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1000px) {
+    .site-wrapper .content-grid {
+        grid-template-columns: minmax(0, 1fr) 250px;
+        gap: 18px;
+    }
+
+    .site-wrapper .main-content {
+        padding: 18px;
+    }
+
+    .site-wrapper .nav-list > .nav-item > a,
+    .site-wrapper .nav-list > .nav-item > .nav-dropdown > summary {
+        padding: 13px 10px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 768px) {
+    .site-wrapper {
+        width: 100%;
+        margin: 0;
+        border-radius: 0;
+        border: none;
+    }
+
+    .site-wrapper .content-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .site-wrapper .site-header {
+        min-height: 105px;
+        padding: 20px 16px;
+        gap: 13px;
+    }
+
+    .site-wrapper .institution-logo,
+    .site-wrapper .brand-logo {
+        width: 65px;
+        height: 65px;
+    }
+
+    .site-wrapper .brand-text h1 {
+        font-size: 21px;
+    }
+
+    .site-wrapper .brand-text p {
+        font-size: 12px;
+    }
+
+    .site-wrapper .top-bar {
+        padding: 8px 12px;
+        font-size: 10px;
+    }
+
+    .site-wrapper .main-content {
+        padding: 13px;
+    }
+
+    .site-wrapper .announcement {
+        margin: 12px 13px 0;
+        font-size: 11px;
+    }
+
+    .site-wrapper .announcement::before {
+        padding: 8px;
+        font-size: 10px;
+    }
+
+    .site-wrapper .banner-slide img {
+        height: 240px;
+    }
+
+    .site-wrapper .panel-heading {
+        font-size: 16px;
+    }
+
+    .site-wrapper .panel-body {
+        padding: 16px;
+    }
+
+    .site-wrapper .mobile-menu-toggle {
+        background: var(--portal-green);
+        color: white;
+        border: none;
+        padding: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .site-wrapper * {
+        transition: none !important;
+    }
+}

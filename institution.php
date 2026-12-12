@@ -168,6 +168,8 @@ try {
 
     <link rel="stylesheet"
         href="/educonnect/assets/css/style.css?v=<?= filemtime(__DIR__ . '/assets/css/style.css') ?>">
+    <link rel="stylesheet"
+        href="/educonnect/assets/css/portal-theme.css?v=<?= filemtime(__DIR__ . '/assets/css/portal-theme.css') ?>">
 </head>
 
 <body>
