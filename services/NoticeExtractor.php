@@ -31,12 +31,7 @@ class NoticeExtractor
         $notices = [];
         $warnings = [];
 
-        // Extract notices directly from homepage.
-        $this->collectNotices(
-            $xpath,
-            $baseUrl,
-            $notices
-        );
+        
 
         // Discover dedicated notice listing pages.
         $noticePages = $this->discoverNoticePages(
