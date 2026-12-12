@@ -1,0 +1,78 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 420 110">
+
+    <!-- Bangladesh-inspired red accent -->
+    <circle cx="54" cy="44" r="32"
+            fill="#e63946"/>
+
+    <!-- Open book -->
+    <path d="M54 96
+             C39 83 20 80 5 83
+             L14 58
+             C30 56 43 62 54 74
+             C65 62 78 56 94 58
+             L103 83
+             C88 80 69 83 54 96Z"
+          fill="#ffffff"
+          stroke="#ffffff"
+          stroke-width="5"/>
+
+    <path d="M54 92
+             C38 79 22 77 8 80
+             L17 64
+             C32 64 44 70 54 81Z"
+          fill="#138a4b"/>
+
+    <path d="M54 92
+             C70 79 86 77 100 80
+             L91 64
+             C76 64 64 70 54 81Z"
+          fill="#08623d"/>
+
+    <path d="M54 81 L54 97"
+          stroke="#ffffff"
+          stroke-width="3"/>
+
+    <!-- Graduation cap -->
+    <path d="M10 30 L54 10 L98 30 L54 50Z"
+          fill="#064d37"
+          stroke="#ffffff"
+          stroke-width="3"/>
+
+    <path d="M29 43 L29 57
+             Q54 73 79 57 L79 43
+             L54 54Z"
+          fill="#064d37"/>
+
+    <path d="M95 31 V52"
+          stroke="#d6aa52"
+          stroke-width="3"/>
+
+    <circle cx="95" cy="54" r="3"
+            fill="#d6aa52"/>
+
+    <!-- Brand name -->
+    <text x="119" y="55"
+          font-family="Segoe UI, Arial, sans-serif"
+          font-size="43"
+          font-weight="750"
+          fill="#064d37">EduConnect</text>
+
+    <text x="122" y="77"
+          font-family="Segoe UI, Arial, sans-serif"
+          font-size="13"
+          font-weight="500"
+          fill="#52675e">
+        Central Educational Institution Portal
+    </text>
+
+    <rect x="122" y="87"
+          width="42" height="4" rx="2"
+          fill="#138a4b"/>
+
+    <rect x="169" y="87"
+          width="15" height="4" rx="2"
+          fill="#e63946"/>
+
+</svg>
