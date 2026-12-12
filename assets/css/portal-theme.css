@@ -704,3 +704,106 @@ body:has(.site-wrapper) {
         transform: none;
     }
 }
+/* Scrollable Notice Board */
+
+.site-wrapper #notices .panel-body {
+    max-height: 540px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #91bda0 #edf5ef;
+    overscroll-behavior-y: contain;
+}
+
+.site-wrapper #notices .panel-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+.site-wrapper #notices .panel-body::-webkit-scrollbar-thumb {
+    background: #91bda0;
+    border-radius: 10px;
+}
+
+.site-wrapper #notices .panel-body::-webkit-scrollbar-track {
+    background: #edf5ef;
+}
+/* Latest Notice Bar */
+
+.site-wrapper .latest-notice-bar::before {
+    display: none;
+}
+
+.site-wrapper .latest-notice-bar {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-height: 48px;
+    overflow: hidden;
+}
+
+.latest-notice-label {
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    padding: 12px 18px;
+    background: #176442;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    flex-shrink: 0;
+}
+
+.latest-notice-text {
+    flex: 1;
+    min-width: 0;
+    color: #174b34;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    animation: noticeEntrance .8s ease both;
+}
+
+.all-notices-link {
+    color: #176442;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.latest-notice-text:hover,
+.all-notices-link:hover {
+    text-decoration: underline;
+}
+
+@keyframes noticeEntrance {
+    from {
+        opacity: 0;
+        transform: translateX(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .latest-notice-label {
+        padding: 8px;
+        font-size: 9px;
+    }
+
+    .all-notices-link {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .latest-notice-text {
+        animation: none;
+    }
+}

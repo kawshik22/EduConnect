@@ -271,8 +271,40 @@ try {
 
         </nav>
 
-        <div class="announcement">
-            Welcome to <?= e($name) ?>
+        <div class="announcement latest-notice-bar">
+
+            <?php if (!empty($notices)): ?>
+
+                <span class="latest-notice-label">
+                    LATEST NOTICE
+                </span>
+
+                <a class="latest-notice-text"
+                    href="institution.php?slug=<?= rawurlencode($slug) ?>#notices">
+
+                    <?= e($notices[0]['title'] ?? '') ?>
+
+                </a>
+
+                <a class="all-notices-link"
+                    href="institution.php?slug=<?= rawurlencode($slug) ?>#notices">
+
+                    View All &rarr;
+
+                </a>
+
+            <?php else: ?>
+
+                <span class="latest-notice-label">
+                    WELCOME
+                </span>
+
+                <span class="latest-notice-text">
+                    Welcome to <?= e($name) ?>
+                </span>
+
+            <?php endif; ?>
+
         </div>
 
         <main class="main-content">
