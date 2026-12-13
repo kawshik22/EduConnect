@@ -15,6 +15,8 @@ try {
 
     $slug = $argv[1] ?? '';
     $selectedMenuId = (int) ($argv[2] ?? 0);
+    
+    $customPageUrl = trim($argv[3] ?? '');
 
     $service = new InstitutionService($pdo);
 
@@ -148,7 +150,6 @@ try {
                     'Unable to parse faculty page.'
                 );
             }
-
         } finally {
 
             libxml_clear_errors();
@@ -213,6 +214,166 @@ try {
             }
         }
 
+
+        /* Advanced faculty page inspection */
+
+        $headings = [];
+        $profileLinks = [];
+        $filters = [];
+        $scripts = [];
+
+        // Inspect page headings.
+        foreach ($xpath->query('//h1 | //h2 | //h3 | //h4') as $node) {
+
+            $text = trim($node->textContent);
+
+            if ($text !== '') {
+
+                $headings[] = [
+                    'tag' => $node->nodeName,
+                    'text' => mb_substr($text, 0, 200)
+                ];
+            }
+
+            if (count($headings) >= 25) {
+                break;
+            }
+        }
+
+        // Inspect possible faculty profile links.
+        foreach ($xpath->query('//a[@href]') as $anchor) {
+
+            if (!$anchor instanceof DOMElement) {
+                continue;
+            }
+
+            $href = $anchor->getAttribute('href');
+
+            $text = trim(
+                preg_replace(
+                    '/\s+/u',
+                    ' ',
+                    $anchor->textContent
+                ) ?? ''
+            );
+
+            if (preg_match(
+                '/faculty-profile|faculty-list|teacher|staff|profile|directory/i',
+                $href
+            )) {
+
+                $profileLinks[] = [
+                    'text' => mb_substr($text, 0, 200),
+                    'href' => $href,
+                    'class' => $anchor->getAttribute('class')
+                ];
+            }
+
+            if (count($profileLinks) >= 30) {
+                break;
+            }
+        }
+
+        // Inspect dropdown filters.
+        foreach ($xpath->query('//select') as $select) {
+
+            if (!$select instanceof DOMElement) {
+                continue;
+            }
+
+            $options = [];
+
+            foreach ($xpath->query('.//option', $select) as $option) {
+
+                if (!$option instanceof DOMElement) {
+                    continue;
+                }
+
+                $options[] = [
+                    'value' => $option->getAttribute('value'),
+                    'text' => trim($option->textContent)
+                ];
+
+                if (count($options) >= 20) {
+                    break;
+                }
+            }
+
+            $filters[] = [
+                'id' => $select->getAttribute('id'),
+                'name' => $select->getAttribute('name'),
+                'options' => $options
+            ];
+
+            if (count($filters) >= 10) {
+                break;
+            }
+        }
+
+        // Inspect JavaScript references.
+        foreach ($xpath->query('//script[@src]') as $script) {
+
+            if ($script instanceof DOMElement) {
+
+                $scripts[] = $script->getAttribute('src');
+            }
+
+            if (count($scripts) >= 40) {
+                break;
+            }
+        }
+
+        // Check inline JavaScript for dynamic loading.
+        $dynamicHints = [];
+
+        foreach ($xpath->query('//script[not(@src)]') as $script) {
+
+            $code = $script->textContent;
+
+            if (preg_match_all(
+                '/.{0,100}(?:ajax|fetch\s*\(|XMLHttpRequest|faculty-list|facultyList|LoadFaculty).{0,150}/i',
+                $code,
+                $matches
+            )) {
+
+                foreach ($matches[0] as $match) {
+
+                    $dynamicHints[] = trim($match);
+
+                    if (count($dynamicHints) >= 15) {
+                        break 2;
+                    }
+                }
+            }
+        }
+
+        // Inspect the primary page content.
+        $mainNode = $xpath->query(
+            '//main | //*[@role="main"] | //*[@id="content"]'
+        )->item(0);
+
+        $mainText = '';
+
+        if ($mainNode instanceof DOMNode) {
+
+            $mainText = trim(
+                preg_replace(
+                    '/\s+/u',
+                    ' ',
+                    $mainNode->textContent
+                ) ?? ''
+            );
+        }
+
+        $output['advanced_inspection'] = [
+            'headings' => $headings,
+            'profile_links' => $profileLinks,
+            'dropdown_filters' => $filters,
+            'javascript_files' => $scripts,
+            'dynamic_loading_hints' => $dynamicHints,
+            'main_content_sample' => mb_substr($mainText, 0, 4000)
+        ];
+
         $output['inspected_page'] = $page['url'];
 
         $output['profile_samples'] = $samples;
@@ -221,12 +382,11 @@ try {
     echo json_encode(
         $output,
         JSON_PRETTY_PRINT |
-        JSON_UNESCAPED_UNICODE |
-        JSON_UNESCAPED_SLASHES |
-        JSON_INVALID_UTF8_SUBSTITUTE |
-        JSON_THROW_ON_ERROR
+            JSON_UNESCAPED_UNICODE |
+            JSON_UNESCAPED_SLASHES |
+            JSON_INVALID_UTF8_SUBSTITUTE |
+            JSON_THROW_ON_ERROR
     );
-
 } catch (Throwable $e) {
 
     echo json_encode([
