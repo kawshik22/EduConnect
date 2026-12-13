@@ -15,7 +15,7 @@ try {
 
     $slug = $argv[1] ?? '';
     $selectedMenuId = (int) ($argv[2] ?? 0);
-    
+
     $customPageUrl = trim($argv[3] ?? '');
 
     $service = new InstitutionService($pdo);
@@ -92,7 +92,33 @@ try {
     ];
 
     // Inspect a selected faculty page.
-    if ($selectedMenuId > 0) {
+    if ($selectedMenuId > 0 || $customPageUrl !== '') {
+
+        if ($customPageUrl !== '') {
+
+            $parts = parse_url($customPageUrl);
+
+            if (
+                !filter_var(
+                    $customPageUrl,
+                    FILTER_VALIDATE_URL
+                ) ||
+                ($parts['scheme'] ?? '') !== 'https' ||
+                isset($parts['user']) ||
+                isset($parts['pass']) ||
+                isset($parts['port'])
+            ) {
+                throw new RuntimeException(
+                    'Invalid faculty page URL.'
+                );
+            }
+
+            $selectedPage = [
+                'menu_id' => 0,
+                'name' => 'Custom Faculty Directory',
+                'url' => $customPageUrl
+            ];
+        }
 
         if (!$selectedPage) {
             throw new RuntimeException(
@@ -373,6 +399,51 @@ try {
             'dynamic_loading_hints' => $dynamicHints,
             'main_content_sample' => mb_substr($mainText, 0, 4000)
         ];
+
+
+        $individualProfiles = [];
+
+        foreach ($xpath->query('//a[@href]') as $anchor) {
+
+            if (!$anchor instanceof DOMElement) {
+                continue;
+            }
+
+            $href = $anchor->getAttribute('href');
+
+            if (!preg_match(
+                '/faculty-profile|teacher-profile|staff-profile/i',
+                $href
+            )) {
+                continue;
+            }
+
+            $container = $anchor->parentNode;
+
+            $individualProfiles[] = [
+                'name' => trim($anchor->textContent),
+                'profile_url' => $href,
+
+                'parent_class' => $container instanceof DOMElement
+                    ? $container->getAttribute('class')
+                    : '',
+
+                'html_sample' => mb_substr(
+                    $container
+                        ? ($dom->saveHTML($container) ?: '')
+                        : '',
+                    0,
+                    3000
+                )
+            ];
+
+            if (count($individualProfiles) >= 15) {
+                break;
+            }
+        }
+
+        $output['individual_profile_samples'] =
+            $individualProfiles;
 
         $output['inspected_page'] = $page['url'];
 
