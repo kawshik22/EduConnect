@@ -254,11 +254,26 @@ class WebsiteExtractor
         ];
     }
 
-    public function fetchWebsite(string $url): array
-    {
+    public function fetchWebsite(
+        string $url,
+        bool $expectJson = false
+    ): array {
+        $originalHost = preg_replace(
+            '/^www\./',
+            '',
+            strtolower(parse_url($url, PHP_URL_HOST) ?? '')
+        );
         for ($attempt = 0; $attempt <= 3; $attempt++) {
             $parts = parse_url($url);
             $host = strtolower($parts['host'] ?? '');
+            if (
+                $expectJson &&
+                preg_replace('/^www\./', '', $host) !== $originalHost
+            ) {
+                throw new RuntimeException(
+                    'External JSON redirect is not allowed.'
+                );
+            }
             if (
                 !filter_var($url, FILTER_VALIDATE_URL) ||
                 ($parts['scheme'] ?? '') !== 'https' ||
@@ -315,7 +330,12 @@ class WebsiteExtractor
             }
             if (
                 $status !== 200 || trim($html) === '' ||
-                !preg_match('/^(text\/html|application\/xhtml\+xml)(;|$)/i', trim($contentType ?? ''))
+                !preg_match(
+                    $expectJson
+                        ? '~^(application/json|text/json|application/[a-z0-9.+-]+\+json)(\s*;|$)~i'
+                        : '~^(text/html|application/xhtml\+xml)(\s*;|$)~i',
+                    trim($contentType ?? '')
+                )
             ) {
                 throw new RuntimeException(
                     match ($status) {
