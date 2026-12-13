@@ -156,6 +156,10 @@ try {
     ));
 
     $name = $info['name'] ?? $organization['name'];
+    $name = trim(
+        preg_replace('/^[\s:|–—-]+/u', '', $name)
+            ?? $name
+    );
 
     $page = null;
     $pageError = null;
@@ -238,7 +242,11 @@ try {
 
             <?php if ($validLogo): ?>
 
-                <div class="institution-logo">
+                <div class="institution-logo <?=
+                                                $slug === 'cea215fd03fa27b4e0a909f0'
+                                                    ? 'logo-on-dark'
+                                                    : ''
+                                                ?>">
                     <img
                         src="<?= e($logo) ?>"
                         alt="<?= e($name) ?> Logo"
