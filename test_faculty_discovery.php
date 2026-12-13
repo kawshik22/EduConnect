@@ -445,6 +445,156 @@ try {
         $output['individual_profile_samples'] =
             $individualProfiles;
 
+
+        /* Detect embedded faculty dataset */
+
+        $datasetInspection = [
+            'variable' => 'EmployeeProfileLightList',
+            'assignment_found' => false,
+            'json_array_found' => false,
+            'record_count' => 0,
+            'sample_fields' => [],
+            'assignments' => []
+        ];
+
+        foreach ($xpath->query('//script[not(@src)]') as $script) {
+
+            $code = $script->textContent;
+
+            if (!preg_match_all(
+                '/\bEmployeeProfileLightList\s*=\s*(?!=)/',
+                $code,
+                $matches,
+                PREG_OFFSET_CAPTURE
+            )) {
+                continue;
+            }
+
+            $datasetInspection['assignment_found'] = true;
+
+            foreach ($matches[0] as $match) {
+
+                $start = $match[1] + strlen($match[0]);
+
+                $remaining = ltrim(
+                    substr($code, $start)
+                );
+
+                // Identify the assignment type.
+                if (str_starts_with($remaining, 'JSON.parse')) {
+
+                    $datasetInspection['assignments'][] =
+                        'JSON.parse expression';
+
+                    continue;
+                }
+
+                if (!str_starts_with($remaining, '[')) {
+
+                    $datasetInspection['assignments'][] =
+                        'Non-array JavaScript expression';
+
+                    continue;
+                }
+
+                $datasetInspection['assignments'][] =
+                    'Array expression';
+
+                // Locate the complete array without executing JavaScript.
+                $depth = 0;
+                $inString = false;
+                $escaped = false;
+                $json = '';
+
+                $length = strlen($remaining);
+
+                for ($i = 0; $i < $length; $i++) {
+
+                    $char = $remaining[$i];
+
+                    if ($inString) {
+
+                        if ($escaped) {
+                            $escaped = false;
+                        } elseif ($char === '\\') {
+                            $escaped = true;
+                        } elseif ($char === '"') {
+                            $inString = false;
+                        }
+
+                        continue;
+                    }
+
+                    if ($char === '"') {
+
+                        $inString = true;
+                    } elseif ($char === '[') {
+
+                        $depth++;
+                    } elseif ($char === ']') {
+
+                        $depth--;
+
+                        if ($depth === 0) {
+
+                            $json = substr(
+                                $remaining,
+                                0,
+                                $i + 1
+                            );
+
+                            break;
+                        }
+                    }
+                }
+
+                if ($json === '') {
+                    continue;
+                }
+
+                $records = json_decode($json, true);
+
+                if (!is_array($records)) {
+
+                    $datasetInspection['json_error'] =
+                        json_last_error_msg();
+
+                    continue;
+                }
+
+                $datasetInspection['json_array_found'] = true;
+
+                $datasetInspection['record_count'] =
+                    count($records);
+
+                // Inspect field names only.
+                foreach (array_slice($records, 0, 3) as $record) {
+
+                    if (!is_array($record)) {
+                        continue;
+                    }
+
+                    $fields = [];
+
+                    foreach ($record as $key => $value) {
+
+                        $fields[$key] = is_array($value)
+                            ? array_keys($value)
+                            : gettype($value);
+                    }
+
+                    $datasetInspection['sample_fields'][] =
+                        $fields;
+                }
+
+                if (!empty($records)) {
+                    break 2;
+                }
+            }
+        }
+
+        $output['dataset_inspection'] = $datasetInspection;
+
         $output['inspected_page'] = $page['url'];
 
         $output['profile_samples'] = $samples;
