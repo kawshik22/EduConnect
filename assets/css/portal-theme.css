@@ -808,3 +808,394 @@ body:has(.site-wrapper) {
     }
 }
 
+
+/* =========================================
+   EDUCONNECT — UNIFIED INSTITUTION THEME
+   Neutral and consistent colour system
+   ========================================= */
+
+:root {
+    --portal-green: #176b50;
+    --portal-dark: #203c45;
+    --portal-purple: #203c45;
+    --portal-bg: #f4f6f8;
+    --portal-border: #dfe5e9;
+    --portal-text: #24343d;
+    --portal-muted: #697980;
+    --portal-soft: #e8f2ed;
+    --portal-white: #ffffff;
+}
+
+body:has(.site-wrapper) {
+    background: var(--portal-bg);
+    color: var(--portal-text);
+}
+
+.site-wrapper {
+    background: var(--portal-white);
+    border: 1px solid var(--portal-border);
+    box-shadow: 0 8px 35px rgba(32, 60, 69, .07);
+}
+
+/* TOP BAR */
+
+.site-wrapper .top-bar {
+    background: var(--portal-dark);
+    color: #ffffff;
+    padding: 9px 28px;
+}
+
+/* CLEAN INSTITUTION HEADER */
+
+.site-wrapper .site-header {
+    background: #ffffff;
+    min-height: 116px;
+    padding: 22px 30px;
+    gap: 20px;
+    border-bottom: 1px solid var(--portal-border);
+}
+
+/* REMOVE COLOURED LOGO BACKGROUND */
+
+.site-wrapper .institution-logo {
+    width: 100px;
+    height: 85px;
+    flex-shrink: 0;
+    background: transparent !important;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+    overflow: visible;
+}
+
+.site-wrapper .institution-logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: transparent !important;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+}
+
+/* Fallback logo only */
+
+.site-wrapper .brand-logo {
+    background: var(--portal-soft);
+    color: var(--portal-green);
+    border: 1px solid var(--portal-border);
+    border-radius: 12px;
+}
+
+.site-wrapper .brand-text h1 {
+    color: var(--portal-text);
+    font-size: clamp(22px, 2.4vw, 34px);
+    font-weight: 750;
+    line-height: 1.3;
+}
+
+.site-wrapper .brand-text p {
+    color: var(--portal-muted);
+    font-size: 14px;
+}
+
+/* MODERN LIGHT NAVIGATION */
+
+.site-wrapper .main-nav {
+    background: #ffffff;
+    border-top: 1px solid var(--portal-border);
+    border-bottom: 3px solid var(--portal-green);
+    padding: 0 12px;
+}
+
+.site-wrapper .nav-list > .nav-item {
+    border: none;
+    background: transparent;
+}
+
+.site-wrapper .nav-list > .nav-item > a,
+.site-wrapper .nav-list > .nav-item > .nav-dropdown > summary,
+.site-wrapper .nav-list > .nav-item > .nav-label {
+    color: var(--portal-text);
+    background: transparent;
+    border: none;
+    font-size: 13px;
+    font-weight: 650;
+    padding: 13px 12px;
+    transition:
+        background .2s ease,
+        color .2s ease;
+}
+
+.site-wrapper .nav-list > .nav-item > a:hover,
+.site-wrapper .nav-list > .nav-item > .nav-dropdown > summary:hover,
+.site-wrapper .nav-list > .nav-item > .nav-dropdown[open] > summary {
+    background: var(--portal-soft);
+    color: var(--portal-green);
+}
+
+.site-wrapper .nav-arrow {
+    color: var(--portal-green);
+    border-color: var(--portal-green);
+}
+
+/* DROPDOWN MENUS */
+
+.site-wrapper .dropdown-menu {
+    background: #ffffff;
+    border: 1px solid var(--portal-border);
+    border-top: 3px solid var(--portal-green);
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 10px 30px rgba(32, 60, 69, .13);
+}
+
+.site-wrapper .dropdown-menu a,
+.site-wrapper .dropdown-menu summary,
+.site-wrapper .dropdown-menu .nav-label {
+    color: var(--portal-text);
+    background: #ffffff;
+}
+
+.site-wrapper .dropdown-menu a:hover,
+.site-wrapper .dropdown-menu summary:hover {
+    background: var(--portal-soft);
+    color: var(--portal-green);
+}
+
+/* ANNOUNCEMENT AND NOTICE BAR */
+
+.site-wrapper .announcement {
+    background: #ffffff;
+    color: var(--portal-text);
+    border: 1px solid var(--portal-border);
+    border-radius: 7px;
+}
+
+.site-wrapper .announcement::before,
+.site-wrapper .latest-notice-label {
+    background: var(--portal-soft);
+    color: var(--portal-green);
+}
+
+.site-wrapper .latest-notice-text {
+    color: var(--portal-text);
+}
+
+.site-wrapper .all-notices-link {
+    color: var(--portal-green);
+}
+
+/* BANNER SLIDER */
+
+.site-wrapper .banner-slider {
+    background: #e8edf0;
+    border-radius: 10px;
+    border: 1px solid var(--portal-border);
+}
+
+.site-wrapper .slider-prev,
+.site-wrapper .slider-next {
+    background: rgba(32, 60, 69, .85);
+    color: #ffffff;
+}
+
+.site-wrapper .slider-prev:hover,
+.site-wrapper .slider-next:hover {
+    background: var(--portal-green);
+}
+
+.site-wrapper .banner-caption {
+    background: linear-gradient(
+        transparent,
+        rgba(20, 34, 42, .88)
+    );
+    color: #ffffff;
+}
+
+.site-wrapper .institution-banner {
+    background: linear-gradient(
+        135deg,
+        #203c45,
+        #176b50
+    );
+}
+
+/* ALL CONTENT PANELS */
+
+.site-wrapper .panel {
+    background: #ffffff;
+    border: 1px solid var(--portal-border);
+    border-radius: 9px;
+    box-shadow: 0 4px 15px rgba(32, 60, 69, .045);
+}
+
+.site-wrapper .panel-heading,
+.site-wrapper .sidebar .panel-heading {
+    background: #f7f9fa;
+    color: var(--portal-text);
+    border-left: 4px solid var(--portal-green);
+    border-bottom: 1px solid var(--portal-border);
+    padding: 14px 18px;
+    font-weight: 700;
+}
+
+.site-wrapper .panel-body {
+    color: var(--portal-text);
+    background: #ffffff;
+}
+
+/* IMPORTANT LINKS AND SIDEBAR */
+
+.site-wrapper .sidebar-links {
+    background: #ffffff;
+    padding: 8px 14px;
+}
+
+.site-wrapper .sidebar-links a {
+    color: var(--portal-text);
+    background: transparent;
+    border-bottom: 1px solid var(--portal-border);
+    border-radius: 5px;
+    padding: 13px 8px;
+}
+
+.site-wrapper .sidebar-links a::before {
+    background: var(--portal-soft);
+    color: var(--portal-green);
+}
+
+.site-wrapper .sidebar-links a:hover {
+    background: var(--portal-soft);
+    color: var(--portal-green);
+}
+
+/* NOTICE AND FACULTY CARDS */
+
+.site-wrapper .institution-item,
+.site-wrapper .notice-card,
+.site-wrapper .faculty-card {
+    background: #ffffff;
+    border-color: var(--portal-border);
+}
+
+.site-wrapper .institution-item:hover,
+.site-wrapper .notice-card:hover,
+.site-wrapper .faculty-card:hover {
+    background: #f8faf9;
+    border-color: #b7d2c4;
+}
+
+.site-wrapper .notice-calendar {
+    background: var(--portal-soft);
+    border: 1px solid #d4e5dc;
+    color: var(--portal-green);
+}
+
+.site-wrapper .notice-calendar small {
+    color: var(--portal-muted);
+}
+
+.site-wrapper .notice-card-content h3,
+.site-wrapper .notice-title {
+    color: var(--portal-text);
+}
+
+.site-wrapper .notice-card-content p,
+.site-wrapper .notice-description {
+    color: var(--portal-muted);
+}
+
+/* CONSISTENT ACTION BUTTONS */
+
+.site-wrapper .notice-action,
+.site-wrapper .faculty-action {
+    background: var(--portal-soft);
+    color: var(--portal-green);
+    border: 1px solid #d6e6dd;
+    border-radius: 6px;
+}
+
+.site-wrapper .notice-action:hover,
+.site-wrapper .faculty-action:hover {
+    background: var(--portal-green);
+    color: #ffffff;
+    border-color: var(--portal-green);
+}
+
+/* INTERNAL CONTENT AND TABLES */
+
+.site-wrapper .structured-content {
+    color: var(--portal-text);
+}
+
+.site-wrapper .structured-content th {
+    background: var(--portal-dark);
+    color: #ffffff;
+}
+
+.site-wrapper .structured-content td {
+    border-color: var(--portal-border);
+}
+
+.site-wrapper .structured-content tr:nth-child(even) {
+    background: #f5f7f9;
+}
+
+/* FOOTER */
+
+.site-wrapper .site-footer {
+    background: var(--portal-dark);
+    border-top: 3px solid var(--portal-green);
+    color: #ffffff;
+}
+
+.site-wrapper .site-footer h3 {
+    color: #ffffff;
+}
+
+.site-wrapper .site-footer p {
+    color: #dce6e9;
+}
+
+/* FOCUS AND ACCESSIBILITY */
+
+.site-wrapper a:focus-visible,
+.site-wrapper button:focus-visible,
+.site-wrapper summary:focus-visible {
+    outline: 3px solid #77b39b;
+    outline-offset: 3px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    .site-wrapper .site-header {
+        padding: 18px 15px;
+        min-height: 95px;
+        gap: 12px;
+    }
+
+    .site-wrapper .institution-logo {
+        width: 65px;
+        height: 65px;
+    }
+
+    .site-wrapper .brand-text h1 {
+        font-size: 21px;
+    }
+
+    .site-wrapper .brand-text p {
+        font-size: 12px;
+    }
+
+    .site-wrapper .mobile-menu-toggle {
+        background: #ffffff;
+        color: var(--portal-green);
+        border: 1px solid var(--portal-border);
+        border-radius: 6px;
+    }
+}
