@@ -100,6 +100,51 @@ try {
     $banners = $data['banners'] ?? [];
     $navigation = $data['navigation'] ?? [];
 
+    /* Avoid duplicate template navigation items. */
+
+    $navigation = array_values(array_filter(
+        $navigation,
+        static function (array $item): bool {
+
+            $menuName = mb_strtolower(
+                trim($item['name'] ?? ''),
+                'UTF-8'
+            );
+
+            // Preserve items containing submenus.
+            if (!empty($item['children'])) {
+                return true;
+            }
+
+            // The template already provides Home.
+            return !in_array(
+                $menuName,
+                ['home', 'homepage', 'হোম', 'প্রচ্ছদ'],
+                true
+            );
+        }
+    ));
+
+    $hasSourceContact = false;
+
+    foreach ($navigation as $item) {
+
+        $menuName = mb_strtolower(
+            trim($item['name'] ?? ''),
+            'UTF-8'
+        );
+
+        if (in_array(
+            $menuName,
+            ['contact', 'contact us', 'যোগাযোগ'],
+            true
+        )) {
+            $hasSourceContact = true;
+            break;
+        }
+    }
+
+
     $banners = array_values(array_filter(
         $banners,
         static function ($banner) {
@@ -259,9 +304,13 @@ try {
 
                 <?php endif; ?>
 
-                <li class="nav-item">
-                    <a href="#contact">Contact</a>
-                </li>
+                <?php if (!$hasSourceContact): ?>
+
+                    <li class="nav-item">
+                        <a href="#contact">Contact</a>
+                    </li>
+
+                <?php endif; ?>
 
                 <li class="nav-item">
                     <a href="/educonnect/">EduConnect</a>
